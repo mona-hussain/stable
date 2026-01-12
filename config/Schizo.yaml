@@ -1,0 +1,103 @@
+# Specifies the path to the folder containing the experiment dataset (i.e. the `.mdb` file).
+input_directory: "data/raw/BrainTrain"
+
+# Specifies the path to the directory where the output results and files will be saved.
+output_directory: "output/BrainTrain"
+
+# Specifies the path to the folder where the preprocessed data will be stored.
+preprocessed_directory: "data/preprocessed/BrainTrain"
+
+# Rebuilds the patient database from the input data.
+rebuild_database: False
+
+# Exports raw force measurements (all 5 channels) to Excel files.
+# Files will be saved in output_directory/raw_force_excel/ with the naming convention:
+# BT00XX_XXX_VY_Z.xlsx where XX is patient number, XXX is experiment type, Y is visit number, Z is repetition.
+export_raw_force_to_excel: False
+
+# Generates graphs from the experiment data and activated analysis pipelines.
+# This will slow down the script execution **quite substentially**.
+generate_plots: True
+
+# Generates a video from the experiment data and activated analysis pipelines.
+generate_video: False
+
+# Force plate sample rate in Hz.
+sample_rate: 500
+
+# Lowpass filter cutoff frequency in Hz for force data.
+# This frequency is used to filter raw force signals before computing CoP.
+# Based on Winter (2009), "Biomechanics and Motor Control of Human Movement":
+#   - Force plate data: 10-15 Hz is typical
+#   - CoP trajectories: 3-7 Hz is typical
+#   - Postural sway (inverted pendulum model): 0.5-2 Hz
+# Default: 10 Hz provides a good balance for raw force filtering.
+cutoff_frequency: 10.0
+
+# List of the patients on which the pipeline should be executed, e.g. ["BT008", "BT010"].
+patients: [
+  "all",
+  # Add more patients as needed
+]
+
+# List of the experiments on which the pipeline should be executed, 
+# e.g. ["1L_EO", "1L_EC", "1L_EO_BP", "1L_EC_BP", "Cog_EO", "Cog_EC", ...
+#       ..., "Mot_EC", "Mot_EO", "Rom_EC", "Rom_EO", "Tan_EC", "Tan_EO" ].
+experiments: [
+  "all",
+  # Add more patients as needed
+]
+
+# Number of samples to be discatded from the beginning of each signal to avoid artifacts.
+signal_offset: 10
+
+# Parameters for the geometric analysis pipeline.
+geometric_analysis:
+  # Runs the geometric analysis pipeline on the input data.
+  activated: True
+
+  # List of geometric analysis pipelines to run.
+  activated_pipelines: [
+    "geom", # General geometric analysis (TOTEX, Mvel, etc.)
+    "ell", # Ellipse fitting
+    "es", # Equilibrium quantities (sway, equilibrium score)
+    ]
+
+# Parameters for the spectral analysis pipeline.
+spectral_analysis:
+  # Runs the spectral (frequency) analysis pipeline on the input data.
+  activated: True
+
+  # List of spectral analysis pipelines to run.
+  activated_pipelines: [
+    "psd", # Power Spectral Density
+    "fourier", # Fourier Transform
+    ]
+
+# Parameters for the nonlinear analysis pipeline.
+nonlinear_analysis:
+  # Runs the nonlinear analysis pipeline on the input data.
+  activated: True
+
+  # List of nonlinear analysis pipelines to run.
+  activated_pipelines: [
+    #"dfa",  # Detrended Fluctuation Analysis
+    #"dfa_ac", # Detrended Fluctuation Analysis with Automatic Crossover detection
+    #"mfdfa",  # Multifractal Detrended Fluctuation Analysis
+    #"ofsca",  # Oriented Fractal Scaling Component Analysis
+    "fsofsca",  # Frequency Specific Oriented Fractal Scaling Component Analysis
+    #"fsofsca_ac",  # Frequency Specific Oriented Fractal Scaling Component Analysis
+    "dim", # Fractal Dimension
+    "ent", # Entropy quantities
+    "mse", # MultiScale Entropy
+    #"wtmm",  # Wavelet Transform Modulus Maxima
+    ]
+
+  # Base of the logarithm used in the fractal analysis.
+  log_base: 10
+
+  # Degree of polynomial fit for the fractal analysis.
+  poly_fit_order: 2
+
+  # Number of angles used in the Oriented fractal analysis.
+  n_angles: 180

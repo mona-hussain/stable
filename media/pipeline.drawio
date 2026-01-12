@@ -1,0 +1,84 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Page-1" id="K6gKLoHz_zHCdzfXvBLz">
+    <mxGraphModel dx="2431" dy="2527" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-1" target="Ae0pyftuuf1FLmW5W7K8-30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-1" value="Force plate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcd28;strokeColor=#d79b00;shadow=1;gradientColor=#ffa500;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="480" y="-50" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-2" target="Ae0pyftuuf1FLmW5W7K8-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-2" value="CoG estimator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00A92D;fontColor=#010101;strokeColor=#2D7600;glass=0;shadow=1;arcSize=50;gradientColor=#00C899;" vertex="1" parent="1">
+          <mxGeometry x="190" y="180" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-12" target="Ae0pyftuuf1FLmW5W7K8-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-12" value="Post-processing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#007FFF;strokeColor=#6c8ebf;shadow=1;arcSize=50;gradientColor=#0057AA;" vertex="1" parent="1">
+          <mxGeometry x="375" y="530" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-13" target="Ae0pyftuuf1FLmW5W7K8-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-13" value="&lt;span style=&quot;font-size: 11px; text-wrap-mode: nowrap;&quot;&gt;&lt;b style=&quot;&quot;&gt;Geometric Analysis&lt;/b&gt;&lt;/span&gt;&lt;div style=&quot;text-align: left; font-size: 11px; text-wrap-mode: nowrap;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; text-wrap-mode: nowrap;&quot;&gt;&lt;ul&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Equilibrium Score (ES)&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Principal Component Analysis (PCA)&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Postural Sway&amp;nbsp;&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;MDIST&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;MVEL&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;RMS-DIST&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;RMS-VEL&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;CoP Heading&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;arrowWidth=0.8314285714285713;arrowSize=0.25166666666666704;fillColor=#4E8A00;fontColor=#ffffff;strokeColor=#005700;rounded=1;shadow=1;gradientColor=#007FFF;gradientDirection=east;" vertex="1" parent="1">
+          <mxGeometry x="140" y="240" width="280" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-14" target="Ae0pyftuuf1FLmW5W7K8-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-14" value="&lt;span style=&quot;font-size: 11px; text-wrap-mode: nowrap;&quot;&gt;&lt;b style=&quot;&quot;&gt;Spectral Analysis&lt;/b&gt;&lt;/span&gt;&lt;div style=&quot;font-size: 11px; text-wrap-mode: nowrap;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 11px; text-wrap-mode: nowrap; text-align: left;&quot;&gt;&lt;ul&gt;&lt;li&gt;Fourier Analysis&lt;/li&gt;&lt;li&gt;Power Frequency Analysis&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;arrowWidth=0.8314285714285713;arrowSize=0.25166666666666704;fillColor=#008a00;fontColor=#ffffff;strokeColor=#005700;gradientColor=#007FFF;rounded=1;shadow=1;gradientDirection=east;" vertex="1" parent="1">
+          <mxGeometry x="430" y="240" width="280" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-16" target="Ae0pyftuuf1FLmW5W7K8-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-16" value="&lt;span style=&quot;text-wrap-mode: nowrap; font-size: 11px; float: none; color: rgb(255, 255, 255); display: inline !important;&quot;&gt;&lt;b style=&quot;&quot;&gt;Nonlinear Analysis&lt;/b&gt;&lt;/span&gt;&lt;div style=&quot;text-align: left; text-wrap-mode: nowrap; font-size: 11px; color: rgb(255, 255, 255);&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: nowrap; font-size: 11px; color: rgb(255, 255, 255);&quot;&gt;&lt;ul&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Fractal analysis (DFA/DMA)&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Multifractal analysis (MFDFA/MFDMA)&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Anysotropic Fractal Analysis (OFSCA)&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Frequency-Specific Fractal Analysis&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Wavelet analysis&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Entropy&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Multiscale Entropy&lt;/li&gt;&lt;/ul&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;arrowWidth=0.8314285714285713;arrowSize=0.25166666666666704;fillColor=#008A52;fontColor=#ffffff;strokeColor=#005700;rounded=1;shadow=1;gradientColor=#007FFF;gradientDirection=east;" vertex="1" parent="1">
+          <mxGeometry x="720" y="240" width="280" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-21" target="Ae0pyftuuf1FLmW5W7K8-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-21" value="Experiment report generation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0057AA;strokeColor=#6c8ebf;shadow=1;arcSize=50;gradientColor=#0841B3;" vertex="1" parent="1">
+          <mxGeometry x="375" y="580" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-23" value="Statistical analysis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0841B3;strokeColor=#6c8ebf;shadow=1;arcSize=50;gradientColor=#051D50;" vertex="1" parent="1">
+          <mxGeometry x="375" y="630" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-25" target="Ae0pyftuuf1FLmW5W7K8-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-25" target="Ae0pyftuuf1FLmW5W7K8-16">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="860" y="220" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="860" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-25" value="Pre-processing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#74E800;strokeColor=#82b366;shadow=1;arcSize=50;gradientColor=#00D091;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="375" y="130" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-25" target="Ae0pyftuuf1FLmW5W7K8-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-30" target="Ae0pyftuuf1FLmW5W7K8-31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-30" value="Raw data extraction, calibration, CoP estimator" style="rounded=1;whiteSpace=wrap;html=1;shadow=1;arcSize=50;fillColor=#FFE500;strokeColor=#82b366;gradientColor=#CCB000;gradientDirection=south;fontColor=#010101;" vertex="1" parent="1">
+          <mxGeometry x="375" y="30" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1" source="Ae0pyftuuf1FLmW5W7K8-31" target="Ae0pyftuuf1FLmW5W7K8-25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ae0pyftuuf1FLmW5W7K8-31" value="Sanity checks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1E805;strokeColor=#82b366;shadow=1;arcSize=50;gradientColor=#8AD000;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="375" y="80" width="390" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,34 @@
+#
+# Copyright(c) 2026 Mona Y. Hussain. Licensed under the MIT License <http://opensource.org/licenses/MIT>.
+#
+
+antropy
+black
+cython
+hfda
+mpl_tools
+matplotlib
+numpy
+openpyxl
+pandas
+pyentrp
+pytest
+pywavelets
+rich
+rootutils
+scipy
+scikit-learn
+seaborn
+statsmodels
+tables
+tqdm
+yacs
+
+fractalfoundry @ git+ssh://git@github.com/quentin-leboutet/FractalFoundry.git
+
+
+
+
+
+
+
