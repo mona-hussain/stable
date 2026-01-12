@@ -24,7 +24,7 @@ tables
 tqdm
 yacs
 
-fractalfoundry @ git+ssh://git@github.com/quentin-leboutet/FractalFoundry.git
+fractalfoundry @ git+https://github.com/quentin-leboutet/FractalFoundry.git
 
 
 
