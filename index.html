@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FS-OFSCA: Frequency-Specific Fractal Signatures in Postural Control</title>
+
+    <!-- Stylesheets -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- SEO and Social Media Tags -->
+    <meta name="description" content="FS-OFSCA: A novel method for frequency-specific oriented fractal scaling component analysis of postural control in Schizophrenia Spectrum Disorders. Published in Scientific Reports 2025.">
+    <meta name="keywords" content="FS-OFSCA, postural control, schizophrenia, fractal analysis, balance, posturography, STABLE toolkit, SSD, OFSCA">
+    <meta name="author" content="Mona Hussain, Quentin Leboutet, Madhur Mangalam et al.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mona-hussain.github.io/stable/">
+    <meta property="og:site_name" content="FS-OFSCA Research" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Postural Control in Schizophrenia Spectrum Disorders: Frequency-Specific Fractal Signatures" />
+    <meta property="og:description" content="FS-OFSCA reveals geometric reorganization of balance control through frequency-specific fractal analysis. Includes interactive visualizations and the open-source STABLE toolkit." />
+    <meta property="og:image" content="assets/proprioception_polar_theta1_theta2.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FS-OFSCA: Frequency-Specific Fractal Signatures in Postural Control" />
+    <meta name="twitter:description" content="Novel method for analyzing postural control in Schizophrenia Spectrum Disorders with interactive frequency-band visualizations." />
+    <meta name="twitter:image" content="assets/proprioception_polar_theta1_theta2.png" />
+
+    <!-- Structured Data for Search Engines -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": "Postural Control in Schizophrenia Spectrum Disorders: Frequency-Specific Fractal Signatures Reveal Geometric Reorganization of Balance",
+        "author": [
+            {"@type": "Person", "name": "Mona Hussain", "affiliation": "LMU University Hospital, Munich"},
+            {"@type": "Person", "name": "Quentin Leboutet", "affiliation": "Intel Corporation, Munich"},
+            {"@type": "Person", "name": "Madhur Mangalam", "affiliation": "University of Nebraska at Omaha"}
+        ],
+        "publisher": {
+            "@type": "Organization",
+            "name": "Nature Publishing Group",
+            "logo": {"@type": "ImageObject", "url": "https://www.nature.com/static/images/logos/nature/nature-logo.svg"}
+        },
+        "datePublished": "2025",
+        "description": "FS-OFSCA is a novel method that decomposes postural sway into physiologically interpretable frequency bands while preserving directional fractal structure.",
+        "keywords": ["FS-OFSCA", "postural control", "schizophrenia", "fractal analysis", "balance", "posturography"],
+        "isAccessibleForFree": true
+    }
+    </script>
+
+    <!-- Inline Critical Styles -->
+    <style>
+        :root {
+            --primary-color: #0071C5;
+            --secondary-color: #00A3E0;
+            --accent-color: #6C757D;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+        }
+
+        .text-primary-custom {
+            color: var(--primary-color) !important;
+        }
+
+        .highlight-term {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .affiliation-badge {
+            display: inline-block;
+            background-color: var(--light-bg);
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            margin: 2px;
+            color: var(--accent-color);
+        }
+
+        .author-card {
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .author-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .method-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            border: 1px solid #e9ecef;
+        }
+
+        .method-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .method-card .icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .key-finding {
+            background: #ffffff;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .key-finding h5 {
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-box .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .stat-box .label {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            margin-top: 0.5rem;
+        }
+
+        .frequency-band {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .band-proprioceptive {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .band-vestibular {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+
+        .band-global {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .toolkit-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .toolkit-feature i {
+            color: var(--primary-color);
+            margin-right: 1rem;
+            font-size: 1.25rem;
+            margin-top: 0.25rem;
+        }
+
+        .btn-outline-primary-custom {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline-primary-custom:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        pre.citation {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .figure-container {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .figure-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .figure-caption {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .institution-list {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            line-height: 1.8;
+        }
+
+        .institution-list sup {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .nav-section {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .stance-diagram {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stance-item {
+            text-align: center;
+            padding: 1rem;
+            background: #ffffff;
+            border-radius: 8px;
+            min-width: 100px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .stance-item .icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stance-item .label {
+            font-size: 0.8rem;
+            color: var(--dark-text);
+        }
+
+        .condition-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .condition-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .condition-list li:last-child {
+            border-bottom: none;
+        }
+
+        .figure-tabs .nav-link {
+            border-radius: 8px;
+            color: var(--accent-color);
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            margin: 0 0.25rem;
+            transition: all 0.2s ease;
+        }
+
+        .figure-tabs .nav-link:hover {
+            background-color: rgba(0, 113, 197, 0.1);
+            color: var(--primary-color);
+        }
+
+        .figure-tabs .nav-link.active {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .polar-plot-img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        .tab-content {
+            min-height: 400px;
+        }
+
+        .tab-pane {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        .figure-caption {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            line-height: 1.6;
+            text-align: left;
+            padding: 0 1rem;
+        }
+
+        .figure-caption strong {
+            color: var(--dark-text);
+        }
+
+        /* Skip link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            z-index: 9999;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Print styles */
+        @media print {
+            .nav-section,
+            .btn {
+                display: none !important;
+            }
+
+            .figure-container {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            img {
+                max-width: 100% !important;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .stat-box .number {
+                font-size: 2rem;
+            }
+
+            .method-card {
+                margin-bottom: 1rem;
+            }
+
+            .figure-tabs .nav-link {
+                font-size: 0.8rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .figure-tabs .nav-link i {
+                display: none;
+            }
+
+            .figure-caption {
+                font-size: 0.8rem;
+                padding: 0;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            h4 {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .figure-tabs {
+                flex-direction: column;
+            }
+
+            .figure-tabs .nav-item {
+                margin-bottom: 0.5rem;
+            }
+
+            .figure-tabs .nav-link {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="nav-section py-2 d-none d-md-block">
+        <div class="container">
+            <div class="d-flex justify-content-center">
+                <a href="#abstract" class="btn btn-sm btn-link">Abstract</a>
+                <a href="#method" class="btn btn-sm btn-link">Method</a>
+                <a href="#protocol" class="btn btn-sm btn-link">Protocol</a>
+                <a href="#results" class="btn btn-sm btn-link">Results</a>
+                <a href="#figures" class="btn btn-sm btn-link">Figures</a>
+                <a href="#toolkit" class="btn btn-sm btn-link">STABLE Toolkit</a>
+                <a href="#citation" class="btn btn-sm btn-link">Citation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header id="main-content" class="text-center py-5 bg-light">
+        <div class="container">
+            <h1 class="display-5 mb-3">
+                Postural Control in Schizophrenia Spectrum Disorders:
+            </h1>
+            <h2 class="h3 text-primary-custom mb-4">
+                <span class="highlight-term">F</span>requency-<span class="highlight-term">S</span>pecific
+                <span class="highlight-term">O</span>riented <span class="highlight-term">F</span>ractal
+                <span class="highlight-term">S</span>caling <span class="highlight-term">C</span>omponent
+                <span class="highlight-term">A</span>nalysis (FS-OFSCA)
+            </h2>
+            <p class="lead text-muted mb-4">Revealing Geometric Reorganization of Balance</p>
+
+            <!-- Authors -->
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-10">
+                    <p class="mb-2">
+                        <a href="https://scholar.google.com/citations?hl=en&user=wQxZsogAAAAJ" class="font-weight-bold">Mona Hussain</a><sup>1,*</sup>,
+                        <a href="https://scholar.google.com/citations?user=SfiqI4AAAAAJ">Quentin Leboutet</a><sup>2</sup>,
+                        <a href="https://scholar.google.com/citations?user=53FvDhwAAAAJ">Madhur Mangalam</a><sup>3</sup>,
+                        <a href="https://www.lmu-klinikum.de/ispz/f9a61d9ecb220743/582c59ea6276668e">Michaela V. Bonfert</a><sup>4</sup>,
+                        <a href="https://scholar.google.com/citations?user=arDr8VsAAAAJ">Lukas Roell</a><sup>1,8,10</sup>,
+                        <a href="https://scholar.google.com/citations?user=PTZb-ioAAAAJ">Deniz Yilmaz</a><sup>1,5</sup>,
+                        <a href="https://de.linkedin.com/in/lena-deller-792112196">Lena Deller</a><sup>1</sup>,
+                        <a href="https://orcid.org/0009-0007-6550-0638">Johanna Spaeth</a><sup>1</sup>,
+                        <a href="https://de.linkedin.com/in/nina-theis-8628a937">Nina Theis</a><sup>1</sup>,
+                        <a href="https://www.lmu-klinikum.de/psychiatrie-und-psychotherapie/forschung-research/studienteilnahme/schizophrenie/c6e69aa67cdcab63">Linda Sagstetter</a><sup>1</sup>,
+                        <a href="https://www.lmu-klinikum.de/psychiatrie-und-psychotherapie/forschung-research/studienteilnahme/schizophrenie/c6e69aa67cdcab63">Jasmin Jannan<sup>1</sup>,
+                        <a href="https://www.uni-augsburg.de/de/fakultaet/med/profs/psychiatrie-und-psychotherapie/team/pd-dr-med-astrid-roh/">Astrid Roeh</a><sup>6</sup>,
+                        <a href="https://www.mcn.uni-muenchen.de/members/regular/schmitt/index.html">Andrea Schmitt</a><sup>1,7,8,9</sup>,
+                        <a href="https://www.nicum.uni-muenchen.de/members/user-advice/falkai/index.html">Peter Falkai</a><sup>1,8,9</sup>,
+                        <a href="https://de.linkedin.com/in/isabel-maurus-4a367386">Isabel Maurus</a><sup>1,10</sup>
+                    </p>
+                    <div class="institution-list mt-3">
+                        <sup>1</sup>Department of Psychiatry and Psychotherapy, LMU University Hospital, Munich, Germany
+                        <sup>2</sup>Intel Corporation, Munich, Germany
+                        <sup>3</sup>Department of Biomechanics, University of Nebraska at Omaha, USA
+                        <sup>4</sup>Department of Pediatric Neurology, LMU University Hospital, Munich, Germany
+                        <sup>5</sup>Max Planck School of Cognition, Leipzig, Germany
+                        <sup>6</sup>University of Augsburg, Germany
+                        <sup>7</sup>University of Sao Paulo, Brazil
+                        <sup>8</sup>Max Planck Institute of Psychiatry, Munich, Germany
+                        <sup>9</sup>German Center for Mental Health (DZPG), Munich/Augsburg, Germany
+                        <sup>10</sup>NICUM, LMU University Hospital, Munich, Germany
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-4">
+                <a href="#" class="btn btn-outline-dark mx-2 mb-2">
+                    <i class="fas fa-file-alt"></i> Paper
+                </a>
+                <a href="https://github.com/mona-hussain/stable" class="btn btn-outline-dark mx-2 mb-2" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i> STABLE Toolkit
+                </a>
+                <a href="https://github.com/quentin-leboutet/FractalFoundry" class="btn btn-outline-dark mx-2 mb-2" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i> Fractal Foundry
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Study Overview Stats -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-6 col-md-3 mb-3">
+                    <div class="stat-box">
+                        <div class="number">42</div>
+                        <div class="label">SSD Participants</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-3">
+                    <div class="stat-box">
+                        <div class="number">33</div>
+                        <div class="label">Healthy Participants</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-3">
+                    <div class="stat-box">
+                        <div class="number">12</div>
+                        <div class="label">Stance Conditions</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abstract Section -->
+    <section id="abstract" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="mb-4">Abstract</h2>
+            <div class="row">
+                <div class="col-lg-10">
+                    <p class="text-justify">
+                        Postural instability is a disabling yet insufficiently characterized feature of Schizophrenia Spectrum Disorders (SSD). Quantitative posturography has consistently demonstrated increased body sway in SSD, which correlates with negative symptom severity and functional impairment; however, the sensorimotor mechanisms underlying these abnormalities remain poorly understood. This gap arises in part because conventional sway metrics neglect the multiscale, orientation-dependent organization of postural control.
+                    </p>
+                    <p class="text-justify">
+                        To overcome these limitations, we introduce <strong>Frequency-Specific Oriented Fractal Scaling Component Analysis (FS-OFSCA)</strong>, a novel method which partitions center-of-pressure (CoP) trajectories into physiologically motivated frequency bands associated with proprioceptive and visual-vestibular processing. Within each band, FS-OFSCA identifies the planar directions of strongest and weakest long-range temporal correlations.
+                    </p>
+                    <p class="text-justify">
+                        We applied this approach to CoP recordings obtained from 42 individuals with SSD and 33 matched Healthy Participants (HP) across 12 stance conditions. FS-OFSCA revealed posture- and domain-specific reorganizations of sway that were not detectable using conventional metrics. SSD participants notably exhibited a compression of the inter-axial angle (&Delta;&theta;), most pronounced in the visual-vestibular band (p = 0.031) and during Romberg stance.
+                    </p>
+                    <p class="text-justify">
+                        To support reproducible posturography, we release <strong>STABLE</strong>, an open-source Python toolkit integrating linear, spectral, nonlinear, and anisotropic analysis methods.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Frequency Bands -->
+            <div class="mt-4">
+                <h5 class="mb-3">Physiologically-Motivated Frequency Bands:</h5>
+                <span class="frequency-band band-proprioceptive">
+                    <i class="fas fa-bolt"></i> Proprioceptive: 2-20 Hz
+                </span>
+                <span class="frequency-band band-vestibular">
+                    <i class="fas fa-eye"></i> Visual-Vestibular: 0.1-1 Hz
+                </span>
+                <span class="frequency-band band-global">
+                    <i class="fas fa-globe"></i> Global: Full Spectrum
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Method Section -->
+    <section id="method" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Method Overview</h2>
+
+            <!-- FS-OFSCA Pipeline -->
+            <div class="row mb-5">
+                <div class="col-md-4 mb-4">
+                    <div class="method-card">
+                        <div class="icon"><i class="fas fa-project-diagram"></i></div>
+                        <h4>1. CoP Projection</h4>
+                        <p>The 2D center-of-pressure trajectory is projected onto a continuum of orientations defined over the support surface. For each angle &theta;<sub>j</sub> &isin; [0, &pi;[, a projected time series is generated.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="method-card">
+                        <div class="icon"><i class="fas fa-wave-square"></i></div>
+                        <h4>2. Scale-Domain Partitioning</h4>
+                        <p>Instead of band-pass filtering, FS-OFSCA restricts DMA regression to window sizes corresponding to physiologically motivated frequency bands, avoiding filtering artifacts.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="method-card">
+                        <div class="icon"><i class="fas fa-chart-line"></i></div>
+                        <h4>3. Fractal Scaling Analysis</h4>
+                        <p>Hurst exponents H<sub>prop</sub>(&theta;<sub>j</sub>) and H<sub>vest</sub>(&theta;<sub>j</sub>) are estimated within each band, revealing orientation-dependent long-range correlations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Outputs -->
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="figure-container">
+                        <h5 class="text-center mb-4">FS-OFSCA Output Parameters</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><strong>H<sub>1</sub></strong>: Maximal directional Hurst exponent (strongest temporal correlation)</li>
+                                    <li class="mb-2"><strong>H<sub>2</sub></strong>: Minimal directional Hurst exponent (weakest temporal correlation)</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><strong>&Delta;&theta;</strong>: Angular separation between principal directions (directional anisotropy)</li>
+                                    <li class="mb-2"><strong>SD<sub>H</sub></strong>: Standard deviation of H(&theta;<sub>j</sub>) across orientations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Balance Assessment Protocol -->
+    <section id="protocol" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="mb-4 text-center">Balance Assessment Protocol</h2>
+            <p class="text-justify mb-4">
+                Baseline balance was assessed using a Leonardo Mechanograph GRFP LT force plate recording at 500 Hz. Participants stood barefoot at the center of the plate with arms relaxed. Each trial lasted up to 20 seconds across 12 experimental conditions:
+            </p>
+
+            <!-- Stance Conditions Figure -->
+            <div class="figure-container mb-5">
+                <figure class="text-center mb-0">
+                    <img src="assets/stance2.png"
+                         alt="Experimental stance conditions: Single-leg (1L), Romberg (ROM), Tandem (TAN), Dual Task 1L with balance pad, Dual Task Cognitive with verbal fluency, and Dual Task Motor holding a cup"
+                         class="img-fluid"
+                         loading="lazy"
+                         style="max-width: 900px;">
+                    <figcaption class="figure-caption mt-3">
+                        <strong>Figure 2.</strong> Experimental stance conditions. Single-task conditions (1L, ROM, TAN) were performed on the force plate. Dual-task conditions incorporated a balance pad (1L), cognitive load (categorical verbal fluency), or motor load (holding a water-filled cup).
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <h5 class="text-primary-custom">Single-Task Conditions</h5>
+                    <ul class="condition-list">
+                        <li><strong>1L</strong> &mdash; Single-leg stance (dominant leg) - Eyes Open / Eyes Closed</li>
+                        <li><strong>ROM</strong> &mdash; Romberg stance (feet together) - Eyes Open / Eyes Closed</li>
+                        <li><strong>TAN</strong> &mdash; Tandem stance (heel-to-toe) - Eyes Open / Eyes Closed</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <h5 class="text-primary-custom">Dual-Task Conditions</h5>
+                    <ul class="condition-list">
+                        <li><strong>1L + Balance Pad</strong> &mdash; Single-leg on compliant foam - Eyes Open / Eyes Closed</li>
+                        <li><strong>Cog</strong> &mdash; Romberg + Cognitive Load (naming fruits) - Eyes Open / Eyes Closed</li>
+                        <li><strong>Mot</strong> &mdash; Romberg + Motor Load (holding cup at 90&deg;) - Eyes Open / Eyes Closed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Results Section -->
+    <section id="results" class="py-5">
+        <div class="container">
+            <h2 class="mb-5 text-center">Key Findings</h2>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="key-finding">
+                        <h5><i class="fas fa-exchange-alt"></i> Frequency-Dependent Axis Reversal</h5>
+                        <p class="mb-0">Proprioceptive and visual-vestibular bands impose <strong>opposite directional organization</strong> on postural sway. During dual-task Romberg stance, the proprioceptive band exhibited &theta;<sub>1</sub> aligned with AP, while the visual-vestibular band showed the reverse.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="key-finding">
+                        <h5><i class="fas fa-compress-alt"></i> Inter-Axial Angle Compression</h5>
+                        <p class="mb-0">SSD participants exhibited <strong>compression of &Delta;&theta;</strong>, most pronounced in the visual-vestibular band (p = 0.031) during Romberg stance, indicating vestibular-specific impairment in multisensory integration.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="key-finding">
+                        <h5><i class="fas fa-unlink"></i> Dissociated Fractal-Geometry Coupling</h5>
+                        <p class="mb-0">In the proprioceptive band, SSD showed <strong>attenuated sensitivity</strong> to all fractal descriptors (H<sub>1</sub>, H<sub>2</sub>, SD<sub>H</sub>; all p &lt; 0.05). In the global signal, SSD displayed <strong>amplified coupling</strong> (all p &lt; 0.01).</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="key-finding">
+                        <h5><i class="fas fa-random"></i> Stance-Specific Reorganization</h5>
+                        <p class="mb-0">Romberg yielded <strong>reduced &Delta;&theta;</strong> in SSD across all frequency bands, whereas tandem and single-leg conditions produced <strong>paradoxically elevated &Delta;&theta;</strong> selectively in the proprioceptive band.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison with Conventional Metrics -->
+            <div class="row mt-4">
+                <div class="col-lg-10 offset-lg-1">
+                    <div class="figure-container">
+                        <h5 class="text-center mb-3">Comparison with Conventional Metrics</h5>
+                        <p class="text-justify">
+                            Conventional geometric, spectral, and entropy-based metrics detected group differences with <strong>small-to-moderate effect sizes</strong> (Hedges' g &asymp; 0.1-0.5), predominantly under sensory-challenging conditions, but provided <strong>no insight</strong> into the directional topology or frequency-specific organization of postural control. FS-OFSCA detected group differences that were not captured by conventional metrics, particularly the vestibular-band &Delta;&theta; compression during Romberg stance.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Figures Section -->
+    <section id="figures" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="mb-4 text-center">Visualizations &amp; Figures</h2>
+            <p class="text-center text-muted mb-5">
+                Interactive visualizations of FS-OFSCA results across frequency bands and experimental conditions.
+            </p>
+
+            <!-- Polar Plots with Tabs -->
+            <div class="figure-container mb-5">
+                <h4 class="text-center mb-4">Principal Direction Distributions (&theta;<sub>1</sub> and &theta;<sub>2</sub>)</h4>
+                <p class="text-center text-muted mb-4">
+                    Polar histograms showing the angular distributions of maximal (&theta;<sub>1</sub>, blue) and minimal (&theta;<sub>2</sub>, orange) temporal correlation directions across all stance conditions for Healthy Participants (HP) and individuals with Schizophrenia Spectrum Disorders (SSD).
+                </p>
+
+                <!-- Tab Navigation -->
+                <ul class="nav nav-pills nav-fill mb-4 figure-tabs" id="frequencyBandTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="proprioceptive-tab" data-toggle="pill" data-target="#proprioceptive-panel" type="button" role="tab" aria-controls="proprioceptive-panel" aria-selected="true">
+                            <i class="fas fa-bolt mr-2"></i>Proprioceptive Band (2-20 Hz)
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="vestibular-tab" data-toggle="pill" data-target="#vestibular-panel" type="button" role="tab" aria-controls="vestibular-panel" aria-selected="false">
+                            <i class="fas fa-eye mr-2"></i>Visual-Vestibular Band (0.1-1 Hz)
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="global-tab" data-toggle="pill" data-target="#global-panel" type="button" role="tab" aria-controls="global-panel" aria-selected="false">
+                            <i class="fas fa-globe mr-2"></i>Global (Full Spectrum)
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="frequencyBandTabContent">
+                    <!-- Proprioceptive Panel -->
+                    <div class="tab-pane fade show active" id="proprioceptive-panel" role="tabpanel" aria-labelledby="proprioceptive-tab">
+                        <figure class="text-center mb-0">
+                            <img src="assets/proprioception_polar_theta1_theta2.png"
+                                 alt="Polar histograms of theta1 and theta2 distributions in the proprioceptive frequency band (2-20 Hz) across all stance conditions comparing HP and SSD groups"
+                                 class="img-fluid polar-plot-img"
+                                 loading="lazy">
+                            <figcaption class="figure-caption mt-3">
+                                <strong>Proprioceptive Band (2-20 Hz):</strong> Fast proprioceptive corrections show &theta;<sub>1</sub> aligned with AP during dual-task Romberg, with &theta;<sub>2</sub> along ML. Narrow-base conditions (TAN, 1L) display the opposite configuration.
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Vestibular Panel -->
+                    <div class="tab-pane fade" id="vestibular-panel" role="tabpanel" aria-labelledby="vestibular-tab">
+                        <figure class="text-center mb-0">
+                            <img src="assets/vestibular_polar_theta1_theta2.png"
+                                 alt="Polar histograms of theta1 and theta2 distributions in the visual-vestibular frequency band (0.1-1 Hz) across all stance conditions comparing HP and SSD groups"
+                                 class="img-fluid polar-plot-img"
+                                 loading="lazy">
+                            <figcaption class="figure-caption mt-3">
+                                <strong>Visual-Vestibular Band (0.1-1 Hz):</strong> Principal-axis reversal emerges with &theta;<sub>2</sub> (not &theta;<sub>1</sub>) aligning with AP during dual-task Romberg. SSD shows pronounced &Delta;&theta; collapse during quiet Romberg.
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <!-- Global Panel -->
+                    <div class="tab-pane fade" id="global-panel" role="tabpanel" aria-labelledby="global-tab">
+                        <figure class="text-center mb-0">
+                            <img src="assets/global_polar_theta1_theta2.png"
+                                 alt="Polar histograms of theta1 and theta2 distributions using global OFSCA (full spectrum) across all stance conditions comparing HP and SSD groups"
+                                 class="img-fluid polar-plot-img"
+                                 loading="lazy">
+                            <figcaption class="figure-caption mt-3">
+                                <strong>Global Band (Full Spectrum):</strong> Patterns intermediate between frequency-specific decompositions. Dual-task Romberg retains &theta;<sub>1</sub>&rarr;AP, &theta;<sub>2</sub>&rarr;ML with greater angular dispersion.
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Bubble Chart -->
+            <div class="figure-container">
+                <h4 class="text-center mb-4">Comparison with Conventional Metrics</h4>
+                <figure class="text-center mb-0">
+                    <img src="assets/Figure_1&2.png"
+                         alt="Bubble chart comparing SSD vs HP across geometric, frequency, and complexity metrics. Bubble size indicates effect size (Hedges g), color indicates statistical significance"
+                         class="img-fluid"
+                         loading="lazy"
+                         style="max-width: 1100px;">
+                    <figcaption class="figure-caption mt-3">
+                        <strong>Figure 3.</strong> Comparison of SSD vs HP across 12 stance conditions using conventional metrics. Bubble size encodes Hedges' g (0.1-0.5); color denotes significance: <span style="color: #28a745;">&bull;</span> p &le; 0.05, <span style="color: #ffc107;">&bull;</span> 0.05 &lt; p &le; 0.10, <span style="color: #6c757d;">&bull;</span> p &gt; 0.10. Measures include RMS_DIST, ES (equilibrium score), MVEL, PE (permutation entropy), SAE (sample entropy), SPE (spectral entropy), FMAX, MPF, and PTOT.
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- STABLE Toolkit Section -->
+    <section id="toolkit" class="py-5">
+        <div class="container">
+            <h2 class="mb-4">STABLE: Open-Source Posturography Toolkit</h2>
+            <p class="lead mb-4">
+                <strong>S</strong>way <strong>T</strong>oolkit for <strong>A</strong>nalysis of <strong>B</strong>alance <strong>L</strong>aboratory <strong>E</strong>xperiments
+            </p>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h5 class="text-primary-custom mb-3">Analysis Pipelines</h5>
+
+                    <div class="toolkit-feature">
+                        <i class="fas fa-ruler-combined"></i>
+                        <div>
+                            <strong>Geometric Analysis</strong><br>
+                            <small class="text-muted">Path length, mean velocity, RMS displacement, sway area, equilibrium scores</small>
+                        </div>
+                    </div>
+
+                    <div class="toolkit-feature">
+                        <i class="fas fa-wave-square"></i>
+                        <div>
+                            <strong>Spectral Analysis</strong><br>
+                            <small class="text-muted">Power spectral density, total power, mean power frequency, band-specific ratios</small>
+                        </div>
+                    </div>
+
+                    <div class="toolkit-feature">
+                        <i class="fas fa-brain"></i>
+                        <div>
+                            <strong>Nonlinear/Multiscale Analysis</strong><br>
+                            <small class="text-muted">Sample entropy, permutation entropy, DFA, DMA, MF-DFA, OFSCA, FS-OFSCA</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <h5 class="text-primary-custom mb-3">Features</h5>
+
+                    <div class="toolkit-feature">
+                        <i class="fas fa-code"></i>
+                        <div>
+                            <strong>Open Source</strong><br>
+                            <small class="text-muted">Released under MIT license for transparent, reproducible research</small>
+                        </div>
+                    </div>
+
+                    <div class="toolkit-feature">
+                        <i class="fas fa-plug"></i>
+                        <div>
+                            <strong>Modular Design</strong><br>
+                            <small class="text-muted">Independent modules for preprocessing, feature extraction, and statistical export</small>
+                        </div>
+                    </div>
+
+                    <div class="toolkit-feature">
+                        <i class="fab fa-python"></i>
+                        <div>
+                            <strong>Python-Based</strong><br>
+                            <small class="text-muted">Built with NumPy, SciPy, and pandas for seamless integration</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="https://github.com/mona-hussain/stable" class="btn btn-lg btn-outline-primary-custom mx-2" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i> View STABLE on GitHub
+                </a>
+                <a href="https://github.com/quentin-leboutet/FractalFoundry" class="btn btn-lg btn-outline-primary-custom mx-2" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i> Fractal Foundry Library
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acknowledgments Section -->
+    <section class="py-4">
+        <div class="container">
+            <h4 class="mb-3">Acknowledgments</h4>
+            <p class="text-muted small">
+                The authors are grateful to the Integriertes Sozialpadiatrisches Zentrum - iSPZ Hauner MUC for kindly providing the Leonardo Mechanograph GRFP LT force plate used in this study. Special thanks to Injoy Gym for assistance in recruiting healthy participants.
+            </p>
+            <h5 class="mt-4 mb-2">Funding</h5>
+            <p class="text-muted small">
+                This study was endorsed by the Ministry of Research, Technology and Space (BMFTR) within the German Center for Mental Health (DZPG) (grants: 01EE2303A, 01EE2303F, 01EE2503F, 01EE2503A).
+            </p>
+        </div>
+    </section>
+
+    <!-- Citation Section -->
+    <section id="citation" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="mb-4">Citation</h2>
+            <pre class="citation">@article{hussain2026fsofsca,
+    title     = {Postural Control in Schizophrenia Spectrum Disorders: Frequency-Specific
+                 Fractal Signatures Reveal Geometric Reorganization of Balance},
+    author    = {Hussain, Mona and Leboutet, Quentin and Mangalam, Madhur and
+                 Bonfert, Michaela V. and Roell, Lukas and Yilmaz, Deniz and
+                 Deller, Lena and Spaeth, Johanna and Theis, Nina and
+                 Sagstetter, Linda and Jannan, Jasmin and Roeh, Astrid and
+                 Schmitt, Andrea and Falkai, Peter and Maurus, Isabel},
+    journal   = {Under Review},
+    year      = {2026},
+}</pre>
+            <div class="mt-3">
+                <button class="btn btn-sm btn-outline-secondary" onclick="copyBibtex()">
+                    <i class="fas fa-copy"></i> Copy BibTeX
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center bg-white border-top">
+        <div class="container">
+            <p class="text-muted mb-2">
+                <i class="fas fa-envelope"></i> Contact: <a href="mailto:Mona.Hussain@med.uni-muenchen.de">Mona.Hussain@med.uni-muenchen.de</a>
+            </p>
+            <p class="text-muted small mb-0">
+                &copy; 2025 | Website template inspired by <a href="https://dreamfusion3d.github.io/">DreamFusion</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Copy BibTeX to clipboard
+        function copyBibtex() {
+            const bibtex = document.querySelector('.citation').textContent;
+            navigator.clipboard.writeText(bibtex).then(function() {
+                const btn = document.querySelector('[onclick="copyBibtex()"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                btn.classList.remove('btn-outline-secondary');
+                btn.classList.add('btn-success');
+                setTimeout(function() {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('btn-success');
+                    btn.classList.add('btn-outline-secondary');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize frequency band tabs with robust handling
+        $(document).ready(function() {
+            // Bootstrap 4 tab initialization for button elements
+            $('#frequencyBandTabs button[data-toggle="pill"]').on('click', function(e) {
+                e.preventDefault();
+                var target = $(this).data('target');
+
+                // Remove active class from all tabs and panels
+                $('#frequencyBandTabs .nav-link').removeClass('active').attr('aria-selected', 'false');
+                $('#frequencyBandTabContent .tab-pane').removeClass('show active');
+
+                // Add active class to clicked tab and target panel
+                $(this).addClass('active').attr('aria-selected', 'true');
+                $(target).addClass('show active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>
